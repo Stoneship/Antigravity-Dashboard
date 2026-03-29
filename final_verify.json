@@ -1,0 +1,7 @@
+{
+  "success": true,
+  "dashboard": {
+    "status": "error",
+    "error": "Authentication expired. Run 'notebooklm-mcp-auth' in your terminal to re-authenticate."
+  }
+}
