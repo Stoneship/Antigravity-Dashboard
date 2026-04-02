@@ -12,6 +12,12 @@
   --crimson: #DC143C;
   --crimson-glow: rgba(220, 20, 60, 0.5);
   --crimson-dim: rgba(220, 20, 60, 0.1);
+  --neon-pink: #FF007F;
+  --neon-pink-glow: rgba(255, 0, 127, 0.5);
+  --neon-pink-dim: rgba(255, 0, 127, 0.1);
+  --green: #39FF14;
+  --green-glow: rgba(57, 255, 20, 0.5);
+  --green-dim: rgba(57, 255, 20, 0.1);
   
   --text-main: #E0E2EB;
   --text-muted: #8A8D98;
@@ -44,14 +50,31 @@ body.grayscale-mode {
 
 h1, h2, h3, .glitch-text, .hologram-text { font-family: 'Jura', sans-serif; }
 
-/* Tri-Panel Layout */
+/* Tri-Panel Layout Responsive */
 .app-container {
   display: flex; height: 100vh; padding: 1.5rem; gap: 1.5rem;
+  overflow: hidden;
 }
 
-.panel-left { width: 420px; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto; }
-.panel-center { flex: 1; display: flex; flex-direction: column; gap: 1.5rem; overflow: hidden; }
-.panel-right { width: 380px; display: flex; flex-direction: column; gap: 1.5rem; overflow-y: auto; }
+.panel-left { flex: 0 0 24%; min-width: 320px; max-width: 440px; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto; }
+.panel-center { flex: 1; min-width: 380px; display: flex; flex-direction: column; gap: 1.5rem; overflow: hidden; }
+.panel-right { flex: 0 0 22%; min-width: 300px; max-width: 400px; display: flex; flex-direction: column; gap: 1.5rem; overflow-y: auto; }
+
+@media (max-width: 1400px) {
+  html { font-size: 14px; }
+  .app-container { gap: 1rem; padding: 1rem; }
+}
+
+@media (max-width: 1100px) {
+  html { font-size: 12px; }
+  .panel-left { min-width: 280px; }
+  .panel-right { min-width: 250px; }
+}
+
+@media (max-width: 800px) {
+  .app-container { flex-direction: column; height: auto; overflow: auto; min-height: 100vh; }
+  .panel-left, .panel-center, .panel-right { flex: 1 1 100%; min-width: 100%; max-width: 100%; }
+}
 
 /* Panels */
 .glass-panel {
@@ -122,6 +145,8 @@ h1, h2, h3, .glitch-text, .hologram-text { font-family: 'Jura', sans-serif; }
 .led-cyan { color: var(--neon-cyan); border: 1px solid var(--neon-cyan-glow); background: var(--neon-cyan-dim); }
 .led-amber { color: var(--amber); border: 1px solid var(--amber-glow); background: var(--amber-dim); }
 .led-crimson { color: var(--crimson); border: 1px solid var(--crimson-glow); background: var(--crimson-dim); }
+.led-purple { color: var(--neon-pink); border: 1px solid var(--neon-pink-glow); background: var(--neon-pink-dim); }
+.led-green { color: var(--green); border: 1px solid var(--green-glow); background: var(--green-dim); }
 .led-gray { color: #888; border: 1px solid #555; background: rgba(255,255,255,0.05); }
 
 /* Avatar Stacks */

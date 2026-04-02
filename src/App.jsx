@@ -3,14 +3,14 @@ import {
   Activity, Zap, ShieldAlert, Cpu, Database, Server, Settings, Disc, AlertCircle, TrendingUp, DollarSign
 } from 'lucide-react';
 import {
-  Chart as ChartJS, CategoryScale, LinearScale, BarElement, ArcElement, 
-  PointElement, LineElement, Title, Tooltip, Legend, Filler
+  Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler,
+  BarElement, BarController, ArcElement, DoughnutController, LineController
 } from 'chart.js';
 import { Bar, Doughnut, Line, Chart } from 'react-chartjs-2';
 
 ChartJS.register(
-  CategoryScale, LinearScale, BarElement, ArcElement, 
-  PointElement, LineElement, Title, Tooltip, Legend, Filler
+  CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler,
+  BarElement, BarController, ArcElement, DoughnutController, LineController
 );
 
 // ── Count-up 애니메이션 (단순 버전 — re-render 최소화)
